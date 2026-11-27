@@ -180,6 +180,30 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
   .card img { height: 100%; padding: 16px 12px; }
 }
 
+/* подборка инструментов: карточка с логотипом */
+.tool { display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; padding: 22px 0; border-top: 1px solid var(--sand); }
+.tool .logo { width: 64px; height: 64px; background: #fff; border: 1.5px solid var(--sand); display: flex; align-items: center; justify-content: center; gap: 4px; padding: 9px; }
+.tool .logo img { width: 100%; height: 100%; object-fit: contain; }
+.tool .logo.pair { padding: 6px; }
+.tool .logo.pair img { width: 48%; height: auto; }
+.tool .logo.mark { flex-direction: column; padding: 4px; text-align: center; font-family: "Oswald"; font-weight: 600; font-size: 11px; line-height: 1.1; text-transform: uppercase; color: var(--ink); }
+.tool .logo.mark::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); margin-bottom: 5px; }
+.tool .tn { font-family: "Oswald"; font-weight: 600; font-size: 13px; letter-spacing: 2px; color: var(--coral); }
+.tool h3 { margin: 0 0 6px; font-size: 23px; letter-spacing: 0.3px; }
+.tool .role { font-weight: 650; margin: 0 0 8px; }
+.tool p { margin: 0 0 10px; }
+.tool .facts { list-style: none; padding: 0; margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+.tool .facts li { padding: 4px 0; }
+.tool .facts b { display: inline-block; min-width: 96px; font-size: 11px; font-weight: 650; letter-spacing: 1.4px; text-transform: uppercase; color: var(--slate); }
+.tool .warn { background: var(--plate); border-left: 4px solid var(--coral); padding: 9px 12px; font-size: 15px; margin: 0 0 12px; }
+.tool .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; font-weight: 650; }
+@media (max-width: 480px) {
+  .tool { grid-template-columns: 48px 1fr; gap: 0 12px; }
+  .tool .logo { width: 48px; height: 48px; padding: 6px; }
+  .tool .logo.mark { font-size: 8.5px; }
+  .tool .facts b { display: block; min-width: 0; }
+}
+
 @media print {
   .topbar, .footer, .actions { display: none; }
   body { font-size: 11pt; }

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 инструментов, чтобы ИИ-агент видел интернет · Borisov Lab</title>
+<meta name="description" content="Firecrawl, Crawl4AI, Exa, Agent Reach, Apify, yt-dlp, MediaCrawler, OpenCLI, Playwright MCP и расширения агентов для браузера: что умеет каждый, сколько стоит, нужен ли вход и как поставить. Сверено 27 ноября 2026.">
+<meta name="author" content="Владимир Борисов, Borisov Lab">
+<link rel="canonical" href="https://borisov77.github.io/borisov-lab/guides/agent-search-tools/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Borisov Lab">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="10 инструментов, чтобы ИИ-агент видел интернет">
+<meta property="og:description" content="Сайты, соцсети, видео и площадки со входом: чем дотянуться до них из Claude Code, Codex, Cursor и других агентов. Цены, лицензии, безопасность.">
+<meta property="og:url" content="https://borisov77.github.io/borisov-lab/guides/agent-search-tools/">
+<meta property="og:image" content="https://borisov77.github.io/borisov-lab/guides/agent-search-tools/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8F0E7">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../../">BORISOV LAB</a>
+  <a class="tg" href="https://t.me/borisov_lab">t.me/borisov_lab</a>
+</div></header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="label">Подборка · ноябрь 2026</div>
+  <h1>10 инструментов, чтобы ИИ-агент <span class="accent">видел интернет</span></h1>
+  <p class="sub">Встроенный поиск агента видит открытый веб. Эти инструменты дают ему чистый текст сайтов, соцсети, видео и доступ туда, где нужен вход.</p>
+  <div class="byline"><b>Владимир Борисов</b> · Borisov Lab · сверено с репозиториями, документацией и страницами цен 27 ноября 2026</div>
+  <div class="actions">
+    <a class="btn solid" href="#choose">Что взять под задачу</a>
+    <a class="btn" href="#sites">Все 10 инструментов</a>
+  </div>
+  <img class="art" src="tools.jpg" width="1500" height="640" alt="Логотипы десяти инструментов на плитках: Firecrawl, Crawl4AI, Exa, Agent Reach, Apify, yt-dlp, MediaCrawler, OpenCLI, Playwright, Claude и ChatGPT">
+</section>
+
+<section class="section">
+  <div class="num">Коротко</div>
+  <h2>Если нет времени читать всё</h2>
+  <div class="summary">
+    <div class="item"><div class="n">1</div><p>Встроенный поиск Claude Code, Codex и других агентов видит открытый веб. Площадки со входом, содержание видео и китайские соцсети ему почти недоступны.</p></div>
+    <div class="item"><div class="n">2</div><p>Сайты читают Firecrawl (облако), Crawl4AI (у вас на компьютере) и Exa (поиск по смыслу).</p></div>
+    <div class="item"><div class="n">3</div><p>Соцсети и видео: Agent Reach бесплатно и одной командой, Apify для готовых таблиц, yt-dlp для субтитров. MediaCrawler только для обучения.</p></div>
+    <div class="item"><div class="n">4</div><p>Сайты под вашим логином: OpenCLI, Playwright MCP и расширение агента для браузера.</p></div>
+    <div class="item"><div class="n">5</div><p>Ставить проще через самого агента: дайте ссылку и попросите сначала показать план. Промпт ниже.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="num">00 · Зачем</div>
+  <h2>Почему агенту мало встроенного поиска</h2>
+  <p class="lead">Claude Code, Codex, Cursor и другие агенты умеют искать и читать страницы. У этого поиска четыре слепых зоны.</p>
+  <div class="panel"><div class="t">Вход в аккаунт</div><p>Лента в X, поиск по Xiaohongshu, обсуждения на Reddit: без входа агент видит мало или ничего.</p></div>
+  <div class="panel"><div class="t">Видео</div><p>Содержание ролика сидит в звуке и субтитрах. Обычный поиск отдаёт только название и описание.</p></div>
+  <div class="panel"><div class="t">Китайские площадки</div><p>Bilibili, Xiaohongshu, Douyin почти не попадают в общий поиск. Для селлеров и тех, кто следит за китайским рынком, это большая дыра.</p></div>
+  <div class="panel"><div class="t">Мусор на странице</div><p>Меню, реклама и скрипты занимают контекст модели, полезный текст в них теряется.</p></div>
+  <blockquote><p>Модель может быть сколько угодно умной. Видит она только то, до чего достают её инструменты.</p></blockquote>
+  <p>Инструменты ниже подключаются к самому агенту: как MCP-сервер, навык или команда в терминале. Поэтому модель внутри агента может быть любой.</p>
+</section>
+
+<section class="section" id="choose">
+  <div class="num">Шпаргалка</div>
+  <h2>Что взять под задачу</h2>
+  <table class="deals">
+    <thead><tr><th>Задача</th><th>Что взять</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Задача">Прочитать страницу или весь сайт</td><td data-label="Берите"><a href="#firecrawl">Firecrawl</a>, без облака <a href="#crawl4ai">Crawl4AI</a></td></tr>
+      <tr><td data-label="Задача">Собрать всё по теме, когда нет точного запроса</td><td data-label="Берите"><a href="#exa">Exa</a></td></tr>
+      <tr><td data-label="Задача">Reddit, X, YouTube, китайские площадки бесплатно</td><td data-label="Берите"><a href="#agent-reach">Agent Reach</a></td></tr>
+      <tr><td data-label="Задача">Таблица данных из Instagram, TikTok, Google Maps</td><td data-label="Берите"><a href="#apify">Apify</a></td></tr>
+      <tr><td data-label="Задача">Пересказать ролик</td><td data-label="Берите"><a href="#yt-dlp">yt-dlp</a> или Agent Reach</td></tr>
+      <tr><td data-label="Задача">Сайт со входом, где нет API</td><td data-label="Берите"><a href="#opencli">OpenCLI</a> или <a href="#extension">расширение агента</a></td></tr>
+      <tr><td data-label="Задача">Проверить свой сайт глазами клиента</td><td data-label="Берите"><a href="#playwright">Playwright MCP</a></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Цены и условия сверены 27 ноября 2026. Они меняются быстро, перед оплатой откройте страницу цен.</p>
+</section>
+
+<section class="section" id="sites">
+  <div class="num">01 · Сайты</div>
+  <h2>Читать сайты без мусора</h2>
+
+  <div class="tool" id="firecrawl">
+    <div class="logo"><img src="logos/firecrawl.png" width="128" height="128" alt="Firecrawl"></div>
+    <div>
+      <div class="tn">01</div>
+      <h3>Firecrawl</h3>
+      <p class="role">Превращает страницу или целый сайт в чистый текст для модели.</p>
+      <p>Убирает меню, рекламу и скрипты. Умеет обойти сайт целиком, составить карту страниц, искать в вебе и вытащить нужные поля в таблицу: например, тарифы со всех страниц конкурента.</p>
+      <ul class="facts">
+        <li><b>Цена</b>1000 страниц в месяц бесплатно и без карты, тариф Hobby $19 в месяц за 5000. Одна страница стоит один кредит.</li>
+        <li><b>Подключение</b>MCP-сервер для Claude Code, Cursor и других агентов.</li>
+        <li><b>Код</b>открытый, AGPL-3.0, около 211 тысяч звёзд на GitHub. Основной сценарий облачный.</li>
+        <li><b>Когда</b>нужно быстро и без настройки.</li>
+      </ul>
+      <div class="links"><a href="https://firecrawl.dev">firecrawl.dev</a><a href="https://www.firecrawl.dev/pricing">Цены</a><a href="https://github.com/firecrawl/firecrawl-mcp-server">MCP-сервер</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="crawl4ai">
+    <div class="logo mark">Crawl4AI</div>
+    <div>
+      <div class="tn">02</div>
+      <h3>Crawl4AI</h3>
+      <p class="role">То же, что Firecrawl, с открытым кодом и у вас на компьютере.</p>
+      <p>Ставится на Python или в Docker. Отдаёт чистый Markdown и структурированный JSON. За страницы платить не нужно, зато установку и обновления вы берёте на себя.</p>
+      <ul class="facts">
+        <li><b>Цена</b>бесплатно у себя. Есть облако Crawl4AI Cloud: 1000 кредитов в месяц бесплатно, без карты.</li>
+        <li><b>Код</b>Apache-2.0, около 88 тысяч звёзд.</li>
+        <li><b>Когда</b>страниц много или данные не хочется отдавать в чужое облако.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/unclecode/crawl4ai">GitHub</a><a href="https://crawl4ai.com">crawl4ai.com</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="exa">
+    <div class="logo"><img src="logos/exa.png" width="128" height="128" alt="Exa"></div>
+    <div>
+      <div class="tn">03</div>
+      <h3>Exa</h3>
+      <p class="role">Поисковик, сделанный для нейросетей.</p>
+      <p>Ищет по смыслу запроса и сразу отдаёт текст найденных страниц вместо списка ссылок. Выручает, когда нужно собрать всё по теме, а точной формулировки для Гугла нет.</p>
+      <ul class="facts">
+        <li><b>Цена</b>при регистрации $10 на балансе, каждый месяц бесплатный баланс снова становится $10, карта не нужна. Дальше от $4 за 1000 запросов в облегчённом режиме и $7 в обычном.</li>
+        <li><b>Подключение</b>готовый MCP-сервер mcp.exa.ai и навык для агента.</li>
+        <li><b>Когда</b>исследование темы и подбор источников.</li>
+      </ul>
+      <div class="links"><a href="https://exa.ai">exa.ai</a><a href="https://exa.ai/docs/reference/pricing">Цены</a><a href="https://github.com/exa-labs/exa-mcp-server">MCP-сервер</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="num">02 · Соцсети и видео</div>
+  <h2>Соцсети, видео и китайские площадки</h2>
+
+  <div class="tool" id="agent-reach">
+    <div class="logo mark">Agent Reach</div>
+    <div>
+      <div class="tn">04</div>
+      <h3>Agent Reach</h3>
+      <p class="role">Одна команда для соцсетей, видео и китайских площадок.</p>
+      <p>Ставит и проверяет набор утилит под каждую площадку, а агент обращается к ним одной командой: «найди на Reddit», «достань субтитры ролика». Если первый способ не сработал, пробует следующий. Внутри работают yt-dlp, OpenCLI, Exa, Jina Reader и другие.</p>
+      <ul class="facts">
+        <li><b>Площадки</b>сразу YouTube, Bilibili, GitHub, V2EX и обычный веб. По запросу Reddit, Xiaohongshu, LinkedIn и другие. В экспериментальном режиме X, Facebook и Instagram.</li>
+        <li><b>Цена</b>бесплатно, лицензия MIT. Для расшифровки речи из видео нужен ключ Groq или OpenAI.</li>
+        <li><b>Доступ</b>только чтение: ничего не публикует, не комментирует, не ставит лайки. Вход на площадку копирует из вашего Chrome в свой отдельный браузер, пароли не читает. Авторы советуют подключать запасной аккаунт.</li>
+        <li><b>Звёзды</b>около 115 тысяч, проект с февраля 2026.</li>
+        <li><b>Когда</b>первым, если агенту нужны соцсети и видео без платных API.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/Panniantong/Agent-Reach">GitHub</a><a href="https://github.com/Panniantong/Agent-Reach/blob/main/docs/README_en.md">README на английском</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="apify">
+    <div class="logo"><img src="logos/apify.png" width="128" height="128" alt="Apify"></div>
+    <div>
+      <div class="tn">05</div>
+      <h3>Apify</h3>
+      <p class="role">Магазин готовых парсеров.</p>
+      <p>Готовые парсеры («акторы») под YouTube, Instagram, TikTok, Google Maps и сотни других сайтов. Агент выбирает нужный, запускает и получает таблицу данных. Прокси даёт платформа.</p>
+      <ul class="facts">
+        <li><b>Цена</b>бесплатно $5 в месяц на работу платформы, без карты. Когда они кончатся, запуски встанут до следующего месяца, лишнего не спишут. Тариф Starter $19 в месяц.</li>
+        <li><b>Парсеры</b>у каждого своя цена. Например, Instagram Scraper берёт $2,30 за 1000 результатов.</li>
+        <li><b>Подключение</b>MCP-сервер Apify.</li>
+        <li><b>Когда</b>нужна таблица данных с площадки, а писать парсер не хочется.</li>
+      </ul>
+      <div class="links"><a href="https://apify.com">apify.com</a><a href="https://apify.com/pricing">Цены</a><a href="https://github.com/apify/apify-mcp-server">MCP-сервер</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="yt-dlp">
+    <div class="logo"><img src="logos/yt-dlp.png" width="128" height="128" alt="yt-dlp"></div>
+    <div>
+      <div class="tn">06</div>
+      <h3>yt-dlp</h3>
+      <p class="role">Забирает видео, звук и субтитры.</p>
+      <p>С YouTube и сотен других сайтов. Для агента это способ «посмотреть» ролик: он забирает субтитры, читает их и пересказывает главное. Внутри Agent Reach работает именно yt-dlp.</p>
+      <ul class="facts">
+        <li><b>Цена</b>бесплатно, лицензия Unlicense, около 211 тысяч звёзд.</li>
+        <li><b>Когда</b>пересказ видео, конспект вебинара, разбор ниши на YouTube.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/yt-dlp/yt-dlp">GitHub</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="mediacrawler">
+    <div class="logo mark">Media Crawler</div>
+    <div>
+      <div class="tn">07</div>
+      <h3>MediaCrawler</h3>
+      <p class="role">Парсер китайских соцсетей.</p>
+      <p>Собирает посты и комментарии из Xiaohongshu, Douyin, Kuaishou, Bilibili, Weibo, Baidu Tieba и Zhihu. Работает через браузер Playwright и держит вход в аккаунт.</p>
+      <p class="warn">Лицензия разрешает только некоммерческое обучение и исследования. Коммерческое использование и массовый сбор без письменного согласия автора запрещены. Для рабочих задач берите Agent Reach или OpenCLI.</p>
+      <ul class="facts">
+        <li><b>Звёзды</b>около 72 тысяч. Платная Pro-версия тоже только для личного обучения.</li>
+        <li><b>Когда</b>разобраться, как устроен сбор данных с китайских площадок.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/NanmiCoder/MediaCrawler">GitHub</a><a href="https://github.com/NanmiCoder/MediaCrawler/blob/main/LICENSE">Лицензия</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="num">03 · Под вашим логином</div>
+  <h2>Сайты, где нужен вход или клик</h2>
+
+  <div class="tool" id="opencli">
+    <div class="logo"><img src="logos/opencli.png" width="128" height="128" alt="OpenCLI"></div>
+    <div>
+      <div class="tn">08</div>
+      <h3>OpenCLI</h3>
+      <p class="role">Превращает сайты в команды и управляет вашим Chrome.</p>
+      <p>Для Reddit, X, Bilibili, Zhihu, Xiaohongshu, Hacker News и многих других сайтов есть готовые команды. На любом другом сайте агент сам открывает страницы, кликает, заполняет формы и забирает данные в вашем браузере, где вы уже вошли.</p>
+      <ul class="facts">
+        <li><b>Подключение</b>расширение Browser Bridge для Chrome, приложение OpenCLIApp для macOS и Windows или npm (Node.js 20.18.1+). Есть навык для Claude Code и Cursor.</li>
+        <li><b>Цена</b>бесплатно, Apache-2.0, около 31 тысячи звёзд.</li>
+        <li><b>Когда</b>сайт со входом, у которого нет API.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/jackwener/OpenCLI">GitHub</a><a href="https://opencli.info">opencli.info</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="playwright">
+    <div class="logo"><img src="logos/playwright.png" width="128" height="128" alt="Playwright"></div>
+    <div>
+      <div class="tn">09</div>
+      <h3>Playwright MCP</h3>
+      <p class="role">Отдельный браузер от Microsoft, которым управляет агент.</p>
+      <p>Агент сам открывает страницы, нажимает кнопки, заполняет формы и делает скриншоты. Страницу он читает по структуре элементов, поэтому модель со зрением не нужна. Удобно проверять свой сайт: агент проходит путь клиента и показывает, на каком шаге что-то сломалось.</p>
+      <ul class="facts">
+        <li><b>Режимы</b>по умолчанию свой профиль браузера. Через расширение Playwright можно подключить ваш Chrome или Edge.</li>
+        <li><b>Цена</b>бесплатно, Apache-2.0, около 40 тысяч звёзд.</li>
+        <li><b>Оговорка</b>для агентов, которые пишут код, Microsoft советует Playwright CLI с навыками: она тратит меньше контекста.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/microsoft/playwright-mcp">GitHub</a><a href="https://github.com/microsoft/playwright-cli">Playwright CLI</a></div>
+    </div>
+  </div>
+
+  <div class="tool" id="extension">
+    <div class="logo pair"><img src="logos/claude.png" width="128" height="128" alt="Claude"><img src="logos/openai.png" width="128" height="128" alt="OpenAI"></div>
+    <div>
+      <div class="tn">10</div>
+      <h3>Расширение агента для браузера</h3>
+      <p class="role">Агент работает прямо в вашем браузере под вашими аккаунтами.</p>
+      <p>Открывает вкладки, кликает и читает то же, что видите вы. Идёт по шагам, как человек, поэтому медленнее остальных, зато дотягивается до любого сайта, куда можете зайти вы сами.</p>
+      <ul class="facts">
+        <li><b>Claude</b>Claude in Chrome: работает в Chrome на платных тарифах Claude, подключается к Claude Code и Cowork.</li>
+        <li><b>ChatGPT</b>расширение ChatGPT работает из настольного приложения ChatGPT, куда в июле 2026 переехал Codex. Браузеры Chrome, Edge, Brave, Opera и Vivaldi.</li>
+        <li><b>Оговорка</b>Claude и ChatGPT официально недоступны в России. Нет такого расширения: OpenCLI тоже работает через ваш Chrome.</li>
+      </ul>
+      <div class="links"><a href="https://claude.com/claude-in-chrome">Claude in Chrome</a><a href="https://learn.chatgpt.com/docs/chrome-extension">Расширение ChatGPT</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install">
+  <div class="num">04 · Установка</div>
+  <h2>Как поставить</h2>
+  <p>Проще всего отдать агенту ссылку на репозиторий или документацию инструмента. Только сначала попросите план: так вы увидите, что он установит и какие доступы попросит.</p>
+  <div class="cmd prompt"><div class="k">Промпт для агента</div><pre>Поставь [название инструмента] по официальной инструкции: [ссылка].
+Сначала покажи план: что установишь, какие файлы и настройки изменишь, какие доступы и ключи понадобятся.
+Ничего не делай до моего «да». Ключи API я впишу сам в своём терминале.
+После установки проверь работу на одном простом запросе и покажи результат.</pre></div>
+</section>
+
+<section class="section" id="safe">
+  <div class="num">05 · Безопасность</div>
+  <h2>Аккаунты, ключи и право</h2>
+  <ul class="check">
+    <li>Для соцсетей заведите отдельный аккаунт. Инструменты под логином берут вход из вашего Chrome, а площадки могут ограничить аккаунт за автоматический доступ.</li>
+    <li>Ключи API вводите сами в терминале или в настройках сервиса. В чат агенту их не вставляйте.</li>
+    <li>Текст страницы агент читает так же внимательно, как ваш запрос, и на ней могут быть спрятаны команды для него. Оплату, отправку писем и удаление подтверждайте сами.</li>
+    <li>Многие площадки ограничивают автоматический сбор в своих правилах. Имена и контакты людей относятся к персональным данным, для них действуют отдельные законы.</li>
+    <li>Скачивание видео ограничено правилами площадок и авторским правом. Для пересказа ролика хватает субтитров.</li>
+    <li>Смотрите лицензии. MediaCrawler только для обучения. Firecrawl с открытым кодом под AGPL-3.0: если встраиваете его код в свой продукт, прочитайте условия.</li>
+  </ul>
+  <p class="question">До какой площадки ваш агент пока не дотягивается? Напишите в комментариях в канале, подберу инструмент.</p>
+</section>
+
+<section class="section">
+  <div class="num">Источники</div>
+  <h2>Где сверяли</h2>
+  <ol class="src">
+    <li>Firecrawl: <a href="https://github.com/firecrawl/firecrawl">репозиторий</a>, <a href="https://www.firecrawl.dev/pricing">цены</a>, <a href="https://github.com/firecrawl/firecrawl-mcp-server">MCP-сервер</a></li>
+    <li>Crawl4AI: <a href="https://github.com/unclecode/crawl4ai">репозиторий и README</a></li>
+    <li>Exa: <a href="https://exa.ai/docs/reference/pricing">цены и бесплатный баланс</a>, <a href="https://github.com/exa-labs/exa-mcp-server">MCP-сервер</a></li>
+    <li>Agent Reach: <a href="https://github.com/Panniantong/Agent-Reach">репозиторий, раздел о безопасности и список площадок</a></li>
+    <li>Apify: <a href="https://apify.com/pricing">цены и бесплатный план</a>, <a href="https://github.com/apify/apify-mcp-server">MCP-сервер</a></li>
+    <li>yt-dlp: <a href="https://github.com/yt-dlp/yt-dlp">репозиторий</a></li>
+    <li>MediaCrawler: <a href="https://github.com/NanmiCoder/MediaCrawler">репозиторий</a>, <a href="https://github.com/NanmiCoder/MediaCrawler/blob/main/LICENSE">лицензия Non-Commercial Learning License 1.1</a></li>
+    <li>OpenCLI: <a href="https://github.com/jackwener/OpenCLI">репозиторий</a></li>
+    <li>Playwright MCP: <a href="https://github.com/microsoft/playwright-mcp">репозиторий и документация</a></li>
+    <li>Claude in Chrome: <a href="https://claude.com/claude-in-chrome">страница продукта</a>, <a href="https://support.claude.com/en/articles/12012173">справка Anthropic о тарифах</a></li>
+    <li>Расширение ChatGPT: <a href="https://learn.chatgpt.com/docs/chrome-extension">документация OpenAI</a>, <a href="https://help.openai.com/en/articles/20001276-moving-from-the-codex-app-and-chatgpt-app-to-the-new-chatgpt-app">переход Codex в приложение ChatGPT</a></li>
+  </ol>
+  <p class="note">Логотипы взяты из официальных аккаунтов и сайтов проектов. Для Crawl4AI, Agent Reach и MediaCrawler официального файла логотипа нет, поэтому стоит название. Число звёзд на GitHub указано на 27 ноября 2026.</p>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <a class="brand" href="../../">BORISOV LAB</a>
+  <nav><a href="../../">Все материалы</a><a href="https://t.me/borisov_lab">t.me/borisov_lab</a><a href="https://borisovlab.com">borisovlab.com</a></nav>
+</div></footer>
+
+<script>
+document.querySelectorAll(".cmd").forEach(function (box) {
+  var pre = box.querySelector("pre");
+  if (!pre || !navigator.clipboard) return;
+  var b = document.createElement("button");
+  b.className = "copy"; b.type = "button"; b.textContent = "Копировать";
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(pre.innerText.replace(/ /g, " ")).then(function () {
+      b.textContent = "Скопировано";
+      setTimeout(function () { b.textContent = "Копировать"; }, 1600);
+    });
+  });
+  box.appendChild(b);
+});
+</script>
+
+</body>
+</html>
